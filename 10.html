@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #parent {
+            text-align: center;
+        }
+
+        #parent>* {
+            margin-bottom: 10px;
+        }
+
+        #timer {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #text {
+            font-size: 17px;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        .good {
+            color: green;
+        }
+
+        .bad {
+            color: red;
+        }
+
+        button {
+            padding: 5px 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+
+        button:not(.active) {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="parent">
+        <div id="timer">?</div>
+        <div id="text"></div>
+        <button id="start" class="active">узнать свою судьбу</button>
+        <button id="stop">получить предсказание</button>
+    </div>
+
+    <script>
+        const timerDiv = document.querySelector('#timer');
+        const textDiv = document.querySelector('#text');
+        const startBtn = document.querySelector('#start');
+        const stopBtn = document.querySelector('#stop');
+
+        let timerId;
+
+        const predictions = [
+            { text: 'Вас ждет большой успех в делах!', type: 'good' },
+            { text: 'Будьте осторожны с финансами, возможны потери.', type: 'bad' },
+            { text: 'Сегодня отличный день для новых начинаний.', type: 'good' },
+            { text: 'Берегите здоровье, не перенапрягайтесь.', type: 'bad' },
+            { text: 'Вас ожидает очень приятный сюрприз!', type: 'good' },
+            { text: 'Сегодня возможны мелкие ссоры с близкими.', type: 'bad' },
+            { text: 'Звезды сулят вам финансовую прибыль.', type: 'good' }
+        ];
+
+        startBtn.addEventListener('click', function () {
+            this.classList.remove('active');
+            stopBtn.classList.add('active');
+
+            timerId = setInterval(function () {
+                timerDiv.textContent = Math.floor(Math.random() * predictions.length) + 1;
+            }, 100);
+        });
+
+        stopBtn.addEventListener('click', function () {
+            this.classList.remove('active');
+            clearInterval(timerId);
+
+            const predictionNum = parseInt(timerDiv.textContent) - 1;
+            const selectedPrediction = predictions[predictionNum];
+
+            textDiv.textContent = selectedPrediction.text;
+
+            if (selectedPrediction.type === 'good') {
+                textDiv.className = 'good';
+            } else {
+                textDiv.className = 'bad';
+            }
+        });
+    </script>
+</body>
+
+</html>

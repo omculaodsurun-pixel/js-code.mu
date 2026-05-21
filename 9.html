@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Roboto, Arial;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background: #f0f2f5;
+        }
+
+        .horoscope-wrapper {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+
+        input[type="date"] {
+            width: 93%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        .days {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        #result {
+            padding: 15px;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            background: #e9f3ff;
+            min-height: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="horoscope-wrapper">
+        <input type="date" id="birth-date">
+
+        <div class="days">
+            <label><input type="radio" name="day" value="today" checked> Сегодня</label>
+            <label><input type="radio" name="day" value="tomorrow"> Завтра</label>
+            <label><input type="radio" name="day" value="dayAfterTomorrow"> Послезавтра</label>
+        </div>
+
+        <div id="result">Введите дату рождения и нажмите Enter</div>
+    </div>
+    <script>
+        const birthInput = document.querySelector('#birth-date');
+        const resultBox = document.querySelector('#result');
+        const radios = document.getElementsByName('day');
+
+        const horoscopes = {
+            'aries': { today: 'Овен: Сегодня удачный день для новых начинаний.', tomorrow: 'Овен: Завтра будьте осторожны с финансами.', dayAfterTomorrow: 'Овен: Послезавтра ожидайте хороших новостей.' },
+            'taurus': { today: 'Телец: Сегодня день спокойствия и гармонии.', tomorrow: 'Телец: Завтра возможны приключения.', dayAfterTomorrow: 'Телец: Послезавтра займитесь своим здоровьем.' },
+            'gemini': { today: 'Близнецы: Сегодня общение принесет плоды.', tomorrow: 'Близнецы: Завтра не верьте слухам.', dayAfterTomorrow: 'Близнецы: Послезавтра отличный день для поездки.' },
+            'cancer': { today: 'Рак: Сегодня прислушайтесь к интуиции.', tomorrow: 'Рак: Завтра проведите время с семьей.', dayAfterTomorrow: 'Рак: Послезавтра возможен карьерный рост.' },
+            'leo': { today: 'Лев: Сегодня вы в центре внимания.', tomorrow: 'Лев: Завтра проявите терпение.', dayAfterTomorrow: 'Лев: Послезавтра ваши труды будут вознаграждены.' },
+            'virgo': { today: 'Дева: Сегодня время навести порядок в мыслях.', tomorrow: 'Дева: Завтра не бойтесь брать ответственность.', dayAfterTomorrow: 'Дева: Послезавтра звезды сулят прибыль.' },
+            'libra': { today: 'Весы: Сегодня ищите компромиссы.', tomorrow: 'Весы: Завтра вас ждет романтический сюрприз.', dayAfterTomorrow: 'Весы: Послезавтра сосредоточьтесь на работе.' },
+            'scorpio': { today: 'Скорпион: Сегодня день решительных действий.', tomorrow: 'Скорпион: Завтра доверяйте только себе.', dayAfterTomorrow: 'Скорпион: Послезавтра возможна важная встреча.' },
+            'sagittarius': { today: 'Стрелец: Сегодня расширяйте свои горизонты.', tomorrow: 'Стрелец: Завтра хороший день для обучения.', dayAfterTomorrow: 'Стрелец: Послезавтра ждите подарок.' },
+            'capricorn': { today: 'Козерог: Сегодня сосредоточьтесь на целях.', tomorrow: 'Козерог: Завтра не переутомляйтесь.', dayAfterTomorrow: 'Козерог: Послезавтра стабильность вернется.' },
+            'aquarius': { today: 'Водолей: Сегодня время для креативных идей.', tomorrow: 'Водолей: Завтра будьте открыты новому.', dayAfterTomorrow: 'Водолей: Послезавтра друзья помогут вам.' },
+            'pisces': { today: 'Рыбы: Сегодня доверьтесь своим снам.', tomorrow: 'Рыбы: Завтра возможны творческие открытия.', dayAfterTomorrow: 'Рыбы: Послезавтра проведите время у воды.' }
+        };
+
+        function getZodiacSign(day, month) {
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'aries';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'taurus';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'gemini';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'cancer';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'leo';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'virgo';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'libra';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'scorpio';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'sagittarius';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'capricorn';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'aquarius';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'pisces';
+        }
+
+        function showHoroscope() {
+            const dateValue = new Date(birthInput.value);
+            if (isNaN(dateValue)) return;
+
+            const day = dateValue.getDate();
+            const month = dateValue.getMonth() + 1;
+            const sign = getZodiacSign(day, month);
+
+            let selectedDay;
+            for (let r of radios) {
+                if (r.checked) selectedDay = r.value;
+            }
+
+            resultBox.textContent = horoscopes[sign][selectedDay];
+        }
+
+        birthInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') showHoroscope();
+        });
+
+        radios.forEach(r => r.addEventListener('change', showHoroscope));
+    </script>
+</body>
+
+</html>

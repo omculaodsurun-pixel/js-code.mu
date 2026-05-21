@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календарь</title>
+    <style>
+        body {
+            font-family: Roboto, Arial;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f4f7f6;
+        }
+
+        .calendar-wrapper {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #007bff;
+        }
+
+        #info {
+            font-size: 24px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .nav button {
+            background: none;
+            border: none;
+            color: #007bff;
+            font-size: 24px;
+            font-weight: bold;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        #calendar {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+            gap: 8px;
+            max-width: 600px;
+        }
+
+        #calendar li {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #a7a7a7;
+            border-radius: 8px;
+        }
+
+        #calendar li.active {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calendar-wrapper">
+        <div class="nav">
+            <button id="prev">←</button>
+            <div id="info"></div>
+            <button id="next">→</button>
+        </div>
+        <ul id="calendar"></ul>
+    </div>
+
+    <script>
+        const calendar = document.querySelector('#calendar');
+        const info = document.querySelector('#info');
+        const prev = document.querySelector('#prev');
+        const next = document.querySelector('#next');
+
+        const today = new Date();
+        let currentDate = new Date();
+
+        function draw() {
+            calendar.innerHTML = '';
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            const monthName = currentDate.toLocaleString('ru-RU', { month: 'long' });
+            info.textContent = `${monthName} ${year}`;
+
+            const lastDay = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 1; i <= lastDay; i++) {
+                const li = document.createElement('li');
+                li.textContent = i;
+
+                if (
+                    i === today.getDate() &&
+                    month === today.getMonth() &&
+                    year === today.getFullYear()
+                ) {
+                    li.classList.add('active');
+                }
+
+                calendar.appendChild(li);
+            }
+        }
+
+        prev.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            draw();
+        });
+
+        next.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            draw();
+        });
+
+        draw();
+    </script>
+</body>
+
+</html>

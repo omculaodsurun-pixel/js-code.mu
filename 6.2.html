@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #calendar {
+            display: flex;
+            flex-wrap: wrap;
+            list-style-type: none;
+            padding: 0;
+            gap: 5px;
+        }
+
+        #calendar li {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+        }
+
+        #calendar li.active {
+            background-color: lightblue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="calendar"></ul>
+    <script>
+        const calendar = document.querySelector('#calendar');
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const today = now.getDate();
+
+        const lastDay = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 1; i <= lastDay; i++) {
+            const li = document.createElement('li');
+            li.textContent = i;
+
+            if (i === today) {
+                li.classList.add('active');
+            }
+
+            calendar.appendChild(li);
+        }
+    </script>
+</body>
+
+</html>

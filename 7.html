@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Roboto, Arial;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            background-color: #f4f7f6;
+        }
+
+        .search-wrapper {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 400px;
+        }
+
+        #tag-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            min-height: 50px;
+            color: #000000;
+            line-height: 1.5;
+            border-left: 4px solid #007bff;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="search-wrapper">
+        <input type="text" id="tag-input" placeholder="Введите название тега (например, p или a)">
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const tagInput = document.querySelector('#tag-input');
+        const resultBox = document.querySelector('#result');
+
+        const tagsData = {
+            'p': 'Тег <p> определяет текстовый абзац. Браузеры автоматически добавляют небольшие отступы до и после этого элемента.',
+            'a': 'Тег <a> (якорь) создает гиперссылку на другие страницы, файлы или места на той же странице.',
+            'img': 'Тег <img> предназначен для отображения изображений. Требует обязательный атрибут src.',
+            'div': 'Тег <div> является универсальным блочным контейнером для группировки других элементов.',
+            'span': 'Тег <span> — это строчный контейнер для выделения части текста или группы элементов внутри строки.',
+            'h1': 'Тег <h1> определяет заголовок первого уровня — самый важный заголовок на странице.'
+        };
+
+        tagInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                const tagName = this.value.trim().toLowerCase();
+
+                if (tagsData[tagName]) {
+                    resultBox.textContent = `${tagName}: ${tagsData[tagName]}`;
+                    resultBox.style.display = 'block';
+                } else {
+                    resultBox.textContent = 'Описание для этого тега не найдено.';
+                    resultBox.style.display = 'block';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

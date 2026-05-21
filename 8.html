@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        #parent {
+            margin: 0 auto;
+            width: 600px;
+        }
+
+        #input {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+
+        #table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        #table th {
+            padding: 10px;
+            background-color: #f2f2f2;
+            border: 1px solid black;
+        }
+
+        #table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="parent">
+        <input id="input" placeholder="введите год и нажмите Enter">
+        <table id="table"></table>
+    </div>
+
+    <script>
+        const input = document.querySelector('#input');
+        const table = document.querySelector('#table');
+
+        const events = {
+            '2024': [
+                { date: '20.03.2024', name: 'событие 1', desc: 'описание события 1' },
+                { date: '15.07.2024', name: 'событие 2', desc: 'описание события 2' },
+                { date: '10.12.2000', name: 'событие 3', desc: 'описание события 3' },
+            ],
+            '2025': [
+                { date: '05.02.2025', name: 'событие 4', desc: 'описание события 4' },
+                { date: '22.06.2025', name: 'событие 5', desc: 'описание события 5' },
+            ],
+            '2026': [
+                { date: '12.01.2026', name: 'событие 6', desc: 'описание события 6' },
+                { date: '03.09.2026', name: 'событие 7', desc: 'описание события 7' },
+            ]
+        };
+
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                const year = this.value;
+                const yearEvents = events[year];
+
+                table.innerHTML = '';
+
+                if (yearEvents) {
+                    let header = document.createElement('tr');
+                    header.innerHTML = '<th>Дата</th><th>Название</th><th>Описание</th>';
+                    table.appendChild(header);
+
+                    for (let eventObj of yearEvents) {
+                        let tr = document.createElement('tr');
+
+                        let tdDate = document.createElement('td');
+                        tdDate.textContent = eventObj.date;
+                        tr.appendChild(tdDate);
+
+                        let tdName = document.createElement('td');
+                        tdName.textContent = eventObj.name;
+                        tr.appendChild(tdName);
+
+                        let tdDesc = document.createElement('td');
+                        tdDesc.textContent = eventObj.desc;
+                        tr.appendChild(tdDesc);
+
+                        table.appendChild(tr);
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
